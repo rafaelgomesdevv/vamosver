@@ -62,7 +62,7 @@ export default function Home() {
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center">
               <div className="text-2xl font-bold text-primary" data-testid="logo">
-                <i className="fas fa-car mr-3"></i>TOPCAR
+                <i className="fas fa-car mr-3"></i>Pólvora
               </div>
             </div>
             <div className="hidden md:block">
@@ -105,11 +105,11 @@ export default function Home() {
             <div className="space-y-8">
               <div className="space-y-6">
                 <h1 className="text-5xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="hero-title">
-                  TOPCAR
-                  <span className="block text-4xl lg:text-5xl text-primary font-medium mt-2">Auto Tojal</span>
+                  Pólvora
+                  <span className="block text-4xl lg:text-5xl text-primary font-medium mt-2">Automotive Solutions</span>
                 </h1>
                 <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed" data-testid="hero-subtitle">
-                  Oficina automóvel de excelência em Vila Real, oferecendo serviços premium com tecnologia de ponta.
+                  Oficina multimarcas especializada em mecânica e mecatrónica, com 30 anos de experiência e tecnologia de topo.
                 </p>
               </div>
               
@@ -122,8 +122,8 @@ export default function Home() {
                   <i className="fas fa-star"></i>
                 </div>
                 <div className="text-foreground">
-                  <span className="text-2xl font-bold" data-testid="rating-score">4.7</span>
-                  <span className="text-muted-foreground ml-2" data-testid="rating-count">(65 avaliações)</span>
+                  <span className="text-2xl font-bold" data-testid="rating-score">4.9</span>
+                  <span className="text-muted-foreground ml-2" data-testid="rating-count">(36 avaliações)</span>
                 </div>
               </div>
               
@@ -164,8 +164,8 @@ export default function Home() {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="about-title">Sobre Nós</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="about-description">
-              A TOPCAR - Auto Tojal é uma oficina automóvel de referência em Vila Real, 
-              especializada em reparação e manutenção de veículos de todas as marcas.
+              A Pólvora Automotive Solutions é uma oficina multimarcas especializada em mecânica e mecatrónica, 
+              fundada em 2019 com base em 30 anos de experiência do responsável Nuno Pólvora.
             </p>
           </div>
           
@@ -176,20 +176,20 @@ export default function Home() {
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                     <img 
                       src="/attached_assets/IMG_7369_1757353567001.jpg" 
-                      alt="Serviços especializados TOPCAR" 
+                      alt="Serviços especializados Pólvora Automotive" 
                       className="w-full h-full object-cover"
                       data-testid="about-image-1"
                     />
                   </div>
                   <div className="bg-primary rounded-2xl p-8 text-primary-foreground">
-                    <div className="text-3xl font-bold mb-2">1000+</div>
-                    <div className="text-sm opacity-90">Veículos reparados</div>
+                    <div className="text-3xl font-bold mb-2">8+</div>
+                    <div className="text-sm opacity-90">Máquinas de diagnóstico</div>
                   </div>
                 </div>
                 <div className="space-y-6 pt-12">
                   <div className="bg-card rounded-2xl p-8 border border-border shadow-lg">
-                    <div className="text-3xl font-bold text-primary mb-2">98%</div>
-                    <div className="text-sm text-muted-foreground">Taxa de satisfação</div>
+                    <div className="text-3xl font-bold text-primary mb-2">30</div>
+                    <div className="text-sm text-muted-foreground">Anos de experiência</div>
                   </div>
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                     <img 
@@ -268,8 +268,8 @@ export default function Home() {
                 <i className="fas fa-star"></i>
                 <i className="fas fa-star"></i>
               </div>
-              <span className="text-2xl font-bold" data-testid="reviews-score">4.7</span>
-              <span className="text-lg text-muted-foreground" data-testid="reviews-count">(65 avaliações no Google)</span>
+              <span className="text-2xl font-bold" data-testid="reviews-score">4.9</span>
+              <span className="text-lg text-muted-foreground" data-testid="reviews-count">(36 avaliações no Google)</span>
             </div>
           </div>
           
@@ -284,7 +284,7 @@ export default function Home() {
                   data-testid="review-avatar-pieter"
                 />
                 <div>
-                  <h4 className="font-semibold" data-testid="review-name-pieter">Pieter Oliehoek</h4>
+                  <h4 className="font-semibold" data-testid="review-name-pieter">Helena F.</h4>
                   <div className="flex text-yellow-400 text-sm">
                     <i className="fas fa-star"></i>
                     <i className="fas fa-star"></i>
@@ -295,8 +295,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-muted-foreground" data-testid="review-text-pieter">
-                "Needed a quick repair. Immediately they came into action. Communicated very well 
-                (also in English) and in a very friendly way. Highly recommended."
+                "Um serviço e uma equipa do que há de mais profissional que já tive a oportunidade de experimentar. 
+                Sem dúvida absolutamente nenhuma que devem confiar e divulgar Pólvora Automotive mais do que 5 estrelas uma equipa de excelência!!"
               </p>
               <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-pieter">Há 2 anos</span>
             </Card>
@@ -311,7 +311,7 @@ export default function Home() {
                   data-testid="review-avatar-antonio"
                 />
                 <div>
-                  <h4 className="font-semibold" data-testid="review-name-antonio">Antonio Teixeira</h4>
+                  <h4 className="font-semibold" data-testid="review-name-antonio">Fausto S.</h4>
                   <div className="flex text-yellow-400 text-sm">
                     <i className="fas fa-star"></i>
                     <i className="fas fa-star"></i>
@@ -322,7 +322,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-muted-foreground" data-testid="review-text-antonio">
-                "Top"
+                "Excelentes profissionais! Simpatia e disponibilidade no atendimento! Serviço efectuado dentro do prazo, 
+                e, informação regular no desenvolvimento das intervenções necessárias! Recomendo!"
               </p>
               <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-antonio">Há 2 anos</span>
             </Card>
@@ -337,7 +338,7 @@ export default function Home() {
                   data-testid="review-avatar-admin"
                 />
                 <div>
-                  <h4 className="font-semibold" data-testid="review-name-admin">Admin Local</h4>
+                  <h4 className="font-semibold" data-testid="review-name-admin">José M.</h4>
                   <div className="flex text-yellow-400 text-sm">
                     <i className="fas fa-star"></i>
                     <i className="fas fa-star"></i>
@@ -348,8 +349,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-muted-foreground" data-testid="review-text-admin">
-                "Excelente atendimento! O staff é super competente e pronto a ajudar. 
-                Um agradecimento especial ao Francisco, que foi super simpático e profissional."
+                "Profissionalismo, excelência, tecnologia, seriedade. Tanto o cliente como a viatura sai a ganhar. 
+                Serviço muito eficiente. Equipa muito competente, de confiança, e simpática."
               </p>
               <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-admin">Há 2 semanas</span>
             </Card>
@@ -455,7 +456,7 @@ export default function Home() {
                     <i className="fas fa-map-marker-alt text-primary text-xl mt-1"></i>
                     <div>
                       <h4 className="font-semibold mb-1">Morada</h4>
-                      <p className="text-muted-foreground">R. dos Vales 6<br />5000-233 Vila Real, Portugal</p>
+                      <p className="text-muted-foreground">R. de Tourinhas<br />5000-662 Vila Real, Portugal</p>
                     </div>
                   </div>
                   
@@ -463,9 +464,9 @@ export default function Home() {
                     <i className="fas fa-phone text-primary text-xl mt-1"></i>
                     <div>
                       <h4 className="font-semibold mb-1">Telefone</h4>
-                      <a href="tel:+351259341566" className="text-primary hover:text-primary/80 transition-colors duration-200">
-                        +351 259 341 566
-                      </a>
+                      <p className="text-muted-foreground">
+                        Contacto através do website ou visita presencial
+                      </p>
                     </div>
                   </div>
                   
@@ -473,8 +474,8 @@ export default function Home() {
                     <i className="fas fa-globe text-primary text-xl mt-1"></i>
                     <div>
                       <h4 className="font-semibold mb-1">Website</h4>
-                      <a href="http://www.autotojal.pt" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors duration-200">
-                        www.autotojal.pt
+                      <a href="https://polvora-automotive-solutions.negocio.site/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors duration-200">
+                        polvora-automotive-solutions.negocio.site
                       </a>
                     </div>
                   </div>
@@ -519,8 +520,8 @@ export default function Home() {
                         <i className="fas fa-calendar-alt text-primary-foreground text-xl"></i>
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-primary">15+</div>
-                        <div className="text-sm text-muted-foreground">Anos no Mercado</div>
+                        <div className="text-2xl font-bold text-primary">30</div>
+                        <div className="text-sm text-muted-foreground">Anos de Experiência</div>
                       </div>
                     </div>
                   </div>
@@ -539,7 +540,7 @@ export default function Home() {
                             <i className="fas fa-star"></i>
                             <i className="fas fa-star"></i>
                           </div>
-                          <span className="text-lg font-bold text-primary">4.7</span>
+                          <span className="text-lg font-bold text-primary">4.9</span>
                         </div>
                         <div className="text-sm text-muted-foreground">Avaliação Google</div>
                       </div>
@@ -555,7 +556,7 @@ export default function Home() {
               </div>
               <div className="h-96">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.9747779157087!2d-7.764580523502641!3d41.30587329726187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3b4bff483e5365%3A0x50965b9c801ac852!2sTOPCAR%20-%20Auto%20Tojal!5e0!3m2!1sen!2spt!4v1703875920000!5m2!1sen!2spt" 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.2623425959587!2d-7.740821923504014!3d41.29236299765439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3b4b5da251d237%3A0xaada3e53cb7dc907!2sP%C3%B3lvora%20automotive%20solutions!5e0!3m2!1sen!2spt!4v1703875920000!5m2!1sen!2spt" 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0 }}
@@ -563,7 +564,7 @@ export default function Home() {
                   loading="lazy" 
                   referrerPolicy="no-referrer-when-downgrade"
                   className="w-full h-full"
-                  title="TOPCAR - Auto Tojal Location"
+                  title="Pólvora Automotive Solutions Location"
                   data-testid="google-maps-embed"
                 />
               </div>
@@ -577,25 +578,25 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="text-2xl font-bold mb-4" data-testid="footer-logo">
-              <i className="fas fa-car mr-2"></i>TOPCAR - Auto Tojal
+              <i className="fas fa-car mr-2"></i>Pólvora Automotive Solutions
             </div>
             <p className="text-background/80 mb-6" data-testid="footer-description">
-              Oficina Automóvel de Confiança em Vila Real
+              Oficina Multimarcas Especializada em Mecânica e Mecatrónica
             </p>
             <div className="flex justify-center space-x-6 mb-8" data-testid="footer-links">
-              <a href="tel:+351259341566" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-phone">
-                <i className="fas fa-phone text-xl"></i>
+              <a href="mailto:info@polvora-automotive.pt" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-email">
+                <i className="fas fa-envelope text-xl"></i>
               </a>
-              <a href="http://www.autotojal.pt" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-website">
+              <a href="https://polvora-automotive-solutions.negocio.site/" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-website">
                 <i className="fas fa-globe text-xl"></i>
               </a>
-              <a href="https://maps.app.goo.gl/2R3TA2BYJh1ms3NK6" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-maps">
+              <a href="https://maps.app.goo.gl/yourPolvora" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-maps">
                 <i className="fas fa-map-marker-alt text-xl"></i>
               </a>
             </div>
             <div className="border-t border-background/20 pt-8">
               <p className="text-background/60 text-sm" data-testid="footer-copyright">
-                © 2024 TOPCAR - Auto Tojal. Todos os direitos reservados.
+                © 2024 Pólvora Automotive Solutions. Todos os direitos reservados.
               </p>
             </div>
           </div>
