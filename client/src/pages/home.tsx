@@ -57,82 +57,101 @@ export default function Home() {
   return (
     <div className="bg-background text-foreground font-sans">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-border z-50 shadow-sm" data-testid="navigation">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+      <nav className="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-xl border-b border-border/50 z-50" data-testid="navigation">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
             <div className="flex items-center">
               <div className="text-2xl font-bold text-primary" data-testid="logo">
-                <i className="fas fa-car mr-2"></i>TOPCAR
+                <i className="fas fa-car mr-3"></i>TOPCAR
               </div>
             </div>
             <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-8">
-                <a href="#inicio" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-inicio">Início</a>
-                <a href="#sobre" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-sobre">Sobre</a>
-                <a href="#avaliacoes" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-avaliacoes">Avaliações</a>
-                <a href="#servicos" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-servicos">Serviços</a>
-                <a href="#contacto" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-contacto">Contacto</a>
+              <div className="flex items-center space-x-12">
+                <a href="#inicio" className="text-foreground/80 hover:text-foreground text-sm font-medium transition-colors duration-300" data-testid="nav-inicio">Início</a>
+                <a href="#sobre" className="text-foreground/80 hover:text-foreground text-sm font-medium transition-colors duration-300" data-testid="nav-sobre">Sobre</a>
+                <a href="#avaliacoes" className="text-foreground/80 hover:text-foreground text-sm font-medium transition-colors duration-300" data-testid="nav-avaliacoes">Avaliações</a>
+                <a href="#servicos" className="text-foreground/80 hover:text-foreground text-sm font-medium transition-colors duration-300" data-testid="nav-servicos">Serviços</a>
+                <a href="#contacto" className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors duration-300" data-testid="nav-contacto">Contacto</a>
               </div>
             </div>
             <div className="md:hidden">
               <button 
-                className="text-foreground hover:text-primary" 
+                className="text-foreground hover:text-primary p-2" 
                 onClick={toggleMobileMenu}
                 data-testid="mobile-menu-toggle"
               >
-                <i className="fas fa-bars text-xl"></i>
+                <i className="fas fa-bars text-lg"></i>
               </button>
             </div>
           </div>
         </div>
         {/* Mobile menu */}
-        <div className={`${isMobileMenuOpen ? 'block' : 'hidden'} md:hidden bg-white border-t border-border`} data-testid="mobile-menu">
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            <a href="#inicio" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-inicio">Início</a>
-            <a href="#sobre" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-sobre">Sobre</a>
-            <a href="#avaliacoes" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-avaliacoes">Avaliações</a>
-            <a href="#servicos" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-servicos">Serviços</a>
-            <a href="#contacto" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-contacto">Contacto</a>
+        <div className={`${isMobileMenuOpen ? 'block' : 'hidden'} md:hidden bg-background/95 backdrop-blur-xl border-t border-border/50`} data-testid="mobile-menu">
+          <div className="px-6 py-4 space-y-2">
+            <a href="#inicio" className="block px-4 py-3 text-base font-medium text-foreground/80 hover:text-foreground rounded-lg transition-colors" data-testid="mobile-nav-inicio">Início</a>
+            <a href="#sobre" className="block px-4 py-3 text-base font-medium text-foreground/80 hover:text-foreground rounded-lg transition-colors" data-testid="mobile-nav-sobre">Sobre</a>
+            <a href="#avaliacoes" className="block px-4 py-3 text-base font-medium text-foreground/80 hover:text-foreground rounded-lg transition-colors" data-testid="mobile-nav-avaliacoes">Avaliações</a>
+            <a href="#servicos" className="block px-4 py-3 text-base font-medium text-foreground/80 hover:text-foreground rounded-lg transition-colors" data-testid="mobile-nav-servicos">Serviços</a>
+            <a href="#contacto" className="block px-4 py-3 text-base font-medium text-foreground/80 hover:text-foreground rounded-lg transition-colors" data-testid="mobile-nav-contacto">Contacto</a>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section id="inicio" className="pt-16 bg-gradient-to-br from-primary via-blue-600 to-blue-800 text-primary-foreground" data-testid="hero-section">
-        <div 
-          className="relative min-h-screen flex items-center bg-cover bg-center bg-no-repeat" 
-          style={{
-            backgroundImage: "linear-gradient(rgba(25, 118, 210, 0.8), rgba(25, 118, 210, 0.8)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"
-          }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div className="text-center">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6" data-testid="hero-title">
-                TOPCAR - Auto Tojal
-              </h1>
-              <p className="text-xl md:text-2xl mb-8 text-primary-foreground/90" data-testid="hero-subtitle">
-                Oficina Automóvel de Confiança em Vila Real
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                <div className="flex items-center" data-testid="hero-rating">
-                  <div className="flex text-yellow-400 text-2xl">
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                  </div>
-                  <span className="ml-2 text-xl font-semibold" data-testid="rating-score">4.7</span>
-                  <span className="ml-2 text-lg" data-testid="rating-count">(65 avaliações)</span>
+      <section id="inicio" className="relative pt-20 min-h-screen flex items-center overflow-hidden" data-testid="hero-section">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/20"></div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-20">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <h1 className="text-5xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="hero-title">
+                  TOPCAR
+                  <span className="block text-4xl lg:text-5xl text-primary font-medium mt-2">Auto Tojal</span>
+                </h1>
+                <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed" data-testid="hero-subtitle">
+                  Oficina automóvel de excelência em Vila Real, oferecendo serviços premium com tecnologia de ponta.
+                </p>
+              </div>
+              
+              <div className="flex items-center gap-6" data-testid="hero-rating">
+                <div className="flex text-yellow-500 text-2xl">
+                  <i className="fas fa-star"></i>
+                  <i className="fas fa-star"></i>
+                  <i className="fas fa-star"></i>
+                  <i className="fas fa-star"></i>
+                  <i className="fas fa-star"></i>
+                </div>
+                <div className="text-foreground">
+                  <span className="text-2xl font-bold" data-testid="rating-score">4.7</span>
+                  <span className="text-muted-foreground ml-2" data-testid="rating-count">(65 avaliações)</span>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#contacto" className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-lg text-lg font-semibold transition-colors duration-200" data-testid="button-contact">
-                  <i className="fas fa-phone mr-2"></i>Contactar Agora
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a href="#contacto" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl" data-testid="button-contact">
+                  <i className="fas fa-phone mr-3"></i>Contactar Agora
                 </a>
-                <a href="#servicos" className="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-primary-foreground px-8 py-3 rounded-lg text-lg font-semibold border border-white/30 transition-all duration-200" data-testid="button-services">
-                  <i className="fas fa-tools mr-2"></i>Nossos Serviços
+                <a href="#servicos" className="border-2 border-primary/20 hover:border-primary/40 text-foreground px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:bg-primary/5" data-testid="button-services">
+                  <i className="fas fa-tools mr-3"></i>Nossos Serviços
                 </a>
+              </div>
+            </div>
+            
+            <div className="relative">
+              <div className="aspect-square relative overflow-hidden rounded-3xl shadow-2xl">
+                <img 
+                  src="@assets/2023-12-21_1757353567001.jpg" 
+                  alt="Instalações TOPCAR Auto Tojal" 
+                  className="w-full h-full object-cover"
+                  data-testid="hero-image"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+              </div>
+              <div className="absolute -bottom-6 -right-6 bg-background rounded-2xl p-6 shadow-xl border border-border">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary">15+</div>
+                  <div className="text-sm text-muted-foreground">Anos de experiência</div>
+                </div>
               </div>
             </div>
           </div>
@@ -152,31 +171,37 @@ export default function Home() {
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <Carousel className="w-full max-w-lg mx-auto">
+              <Carousel className="w-full max-w-2xl mx-auto">
                 <CarouselContent>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/2023-12-21_1757353084891.jpg" 
-                      alt="Cabine de pintura - TOPCAR Auto Tojal" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-1"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/2023-12-21_1757353084891.jpg" 
+                        alt="Cabine de pintura - TOPCAR Auto Tojal" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-1"
+                      />
+                    </div>
                   </CarouselItem>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/IMG_7369_1757353084890.jpg" 
-                      alt="Polimento profissional - TOPCAR Auto Tojal" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-2"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/IMG_7369_1757353084890.jpg" 
+                        alt="Polimento profissional - TOPCAR Auto Tojal" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-2"
+                      />
+                    </div>
                   </CarouselItem>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/IMG_7389_1757353084890.jpg" 
-                      alt="Instalações Auto Tojal - Vila Real" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-3"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/IMG_7389_1757353084890.jpg" 
+                        alt="Instalações Auto Tojal - Vila Real" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-3"
+                      />
+                    </div>
                   </CarouselItem>
                 </CarouselContent>
                 <CarouselPrevious className="left-2" />
