@@ -140,7 +140,7 @@ export default function Home() {
             <div className="relative">
               <div className="aspect-square relative overflow-hidden rounded-3xl shadow-2xl">
                 <img 
-                  src="@assets/2023-12-21_1757353567001.jpg" 
+                  src="/attached_assets/2023-12-21_1757353567001.jpg" 
                   alt="Instalações TOPCAR Auto Tojal" 
                   className="w-full h-full object-cover"
                   data-testid="hero-image"
@@ -175,7 +175,7 @@ export default function Home() {
                 <div className="space-y-6">
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                     <img 
-                      src="@assets/IMG_7369_1757353567001.jpg" 
+                      src="/attached_assets/IMG_7369_1757353567001.jpg" 
                       alt="Serviços especializados TOPCAR" 
                       className="w-full h-full object-cover"
                       data-testid="about-image-1"
@@ -193,7 +193,7 @@ export default function Home() {
                   </div>
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                     <img 
-                      src="@assets/IMG_7389_1757353567000.jpg" 
+                      src="/attached_assets/IMG_7389_1757353567000.jpg" 
                       alt="Cabine de pintura profissional" 
                       className="w-full h-full object-cover"
                       data-testid="about-image-2"
