@@ -152,31 +152,37 @@ export default function Home() {
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <Carousel className="w-full max-w-lg mx-auto">
+              <Carousel className="w-full max-w-2xl mx-auto">
                 <CarouselContent>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/2023-12-21_1757353084891.jpg" 
-                      alt="Cabine de pintura - TOPCAR Auto Tojal" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-1"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/2023-12-21_1757353084891.jpg" 
+                        alt="Cabine de pintura - TOPCAR Auto Tojal" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-1"
+                      />
+                    </div>
                   </CarouselItem>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/IMG_7369_1757353084890.jpg" 
-                      alt="Polimento profissional - TOPCAR Auto Tojal" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-2"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/IMG_7369_1757353084890.jpg" 
+                        alt="Polimento profissional - TOPCAR Auto Tojal" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-2"
+                      />
+                    </div>
                   </CarouselItem>
                   <CarouselItem>
-                    <img 
-                      src="/attached_assets/IMG_7389_1757353084890.jpg" 
-                      alt="Instalações Auto Tojal - Vila Real" 
-                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                      data-testid="gallery-image-3"
-                    />
+                    <div className="w-full h-80 md:h-96">
+                      <img 
+                        src="/attached_assets/IMG_7389_1757353084890.jpg" 
+                        alt="Instalações Auto Tojal - Vila Real" 
+                        className="rounded-xl shadow-lg w-full h-full object-cover"
+                        data-testid="gallery-image-3"
+                      />
+                    </div>
                   </CarouselItem>
                 </CarouselContent>
                 <CarouselPrevious className="left-2" />
