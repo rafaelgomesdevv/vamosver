@@ -371,7 +371,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-repair">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-wrench text-primary-foreground text-2xl"></i>
+                <i className="fas fa-tools text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Reparações Gerais</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -381,7 +381,7 @@ export default function Home() {
             
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-oil">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-oil-can text-primary-foreground text-2xl"></i>
+                <i className="fas fa-tint text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Mudança de Óleo</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -391,7 +391,7 @@ export default function Home() {
             
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-electrical">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-battery-half text-primary-foreground text-2xl"></i>
+                <i className="fas fa-bolt text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Sistema Elétrico</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -401,7 +401,7 @@ export default function Home() {
             
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-brakes">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-cog text-primary-foreground text-2xl"></i>
+                <i className="fas fa-shield-alt text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Sistema de Travões</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -411,7 +411,7 @@ export default function Home() {
             
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-ac">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-thermometer-half text-primary-foreground text-2xl"></i>
+                <i className="fas fa-snowflake text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Ar Condicionado</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -421,7 +421,7 @@ export default function Home() {
             
             <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-diagnostics">
               <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-search text-primary-foreground text-2xl"></i>
+                <i className="fas fa-laptop-code text-primary-foreground text-2xl"></i>
               </div>
               <h3 className="text-2xl font-bold mb-6 text-foreground">Diagnóstico Avançado</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
