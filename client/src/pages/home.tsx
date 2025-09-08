@@ -1,5 +1,12 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function Home() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -144,13 +151,40 @@ export default function Home() {
           </div>
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <img 
-                src="https://pixabay.com/get/g88781ce3f60c91856072f2dce29cfa4ca8a3a3fe4df9b9537d99d0fb830ebad3dfb929b070a8757e85e822d6249060db0a7a73adec6083b73c65daac18205f6d_1280.jpg" 
-                alt="Oficina TOPCAR Auto Tojal" 
-                className="rounded-xl shadow-lg w-full h-auto"
-                data-testid="about-image"
-              />
+            <div className="relative">
+              <Carousel className="w-full max-w-lg mx-auto">
+                <CarouselContent>
+                  <CarouselItem>
+                    <img 
+                      src="/attached_assets/2023-12-21_1757353084891.jpg" 
+                      alt="Cabine de pintura - TOPCAR Auto Tojal" 
+                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
+                      data-testid="gallery-image-1"
+                    />
+                  </CarouselItem>
+                  <CarouselItem>
+                    <img 
+                      src="/attached_assets/IMG_7369_1757353084890.jpg" 
+                      alt="Polimento profissional - TOPCAR Auto Tojal" 
+                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
+                      data-testid="gallery-image-2"
+                    />
+                  </CarouselItem>
+                  <CarouselItem>
+                    <img 
+                      src="/attached_assets/IMG_7389_1757353084890.jpg" 
+                      alt="Instalações Auto Tojal - Vila Real" 
+                      className="rounded-xl shadow-lg w-full h-auto object-cover aspect-[4/3]"
+                      data-testid="gallery-image-3"
+                    />
+                  </CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious className="left-2" />
+                <CarouselNext className="right-2" />
+              </Carousel>
+              <p className="text-center text-sm text-muted-foreground mt-2">
+                As nossas instalações e serviços especializados
+              </p>
             </div>
             <div className="space-y-6">
               <div className="flex items-start space-x-4" data-testid="feature-experience">
