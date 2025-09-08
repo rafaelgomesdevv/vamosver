@@ -498,11 +498,53 @@ export default function Home() {
                 </div>
               </Card>
               
-              <Card className="p-6" data-testid="contact-features">
-                <h3 className="text-xl font-semibold mb-4">Características</h3>
-                <div className="flex items-center space-x-2 text-muted-foreground">
-                  <i className="fas fa-heart text-primary"></i>
-                  <span>LGBTQ+ friendly</span>
+              <Card className="p-8 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20" data-testid="contact-credentials">
+                <h3 className="text-2xl font-bold mb-6 text-foreground">A Nossa Credibilidade</h3>
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                        <i className="fas fa-users text-primary-foreground text-xl"></i>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-primary">1500+</div>
+                        <div className="text-sm text-muted-foreground">Clientes Satisfeitos</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                        <i className="fas fa-calendar-alt text-primary-foreground text-xl"></i>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-primary">15+</div>
+                        <div className="text-sm text-muted-foreground">Anos no Mercado</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                        <i className="fas fa-star text-primary-foreground text-xl"></i>
+                      </div>
+                      <div>
+                        <div className="flex items-center space-x-2">
+                          <div className="flex text-yellow-500">
+                            <i className="fas fa-star"></i>
+                            <i className="fas fa-star"></i>
+                            <i className="fas fa-star"></i>
+                            <i className="fas fa-star"></i>
+                            <i className="fas fa-star"></i>
+                          </div>
+                          <span className="text-lg font-bold text-primary">4.7</span>
+                        </div>
+                        <div className="text-sm text-muted-foreground">Avaliação Google</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </Card>
             </div>
