@@ -1,0 +1,513 @@
+import { useState, useEffect } from "react";
+import { Card } from "@/components/ui/card";
+
+export default function Home() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (window.pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id') || '';
+        }
+      });
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === `#${current}`) {
+          link.classList.add('text-primary');
+        } else {
+          link.classList.remove('text-primary');
+        }
+      });
+    };
+
+    const handleLinkClick = (e: Event) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    document.addEventListener('click', handleLinkClick);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('click', handleLinkClick);
+    };
+  }, []);
+
+  return (
+    <div className="bg-background text-foreground font-sans">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-border z-50 shadow-sm" data-testid="navigation">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center">
+              <div className="text-2xl font-bold text-primary" data-testid="logo">
+                <i className="fas fa-car mr-2"></i>TOPCAR
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <div className="ml-10 flex items-baseline space-x-8">
+                <a href="#inicio" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-inicio">Início</a>
+                <a href="#sobre" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-sobre">Sobre</a>
+                <a href="#avaliacoes" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-avaliacoes">Avaliações</a>
+                <a href="#servicos" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-servicos">Serviços</a>
+                <a href="#contacto" className="text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors duration-200" data-testid="nav-contacto">Contacto</a>
+              </div>
+            </div>
+            <div className="md:hidden">
+              <button 
+                className="text-foreground hover:text-primary" 
+                onClick={toggleMobileMenu}
+                data-testid="mobile-menu-toggle"
+              >
+                <i className="fas fa-bars text-xl"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        {/* Mobile menu */}
+        <div className={`${isMobileMenuOpen ? 'block' : 'hidden'} md:hidden bg-white border-t border-border`} data-testid="mobile-menu">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            <a href="#inicio" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-inicio">Início</a>
+            <a href="#sobre" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-sobre">Sobre</a>
+            <a href="#avaliacoes" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-avaliacoes">Avaliações</a>
+            <a href="#servicos" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-servicos">Serviços</a>
+            <a href="#contacto" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary" data-testid="mobile-nav-contacto">Contacto</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="inicio" className="pt-16 bg-gradient-to-br from-primary via-blue-600 to-blue-800 text-primary-foreground" data-testid="hero-section">
+        <div 
+          className="relative min-h-screen flex items-center bg-cover bg-center bg-no-repeat" 
+          style={{
+            backgroundImage: "linear-gradient(rgba(25, 118, 210, 0.8), rgba(25, 118, 210, 0.8)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div className="text-center">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6" data-testid="hero-title">
+                TOPCAR - Auto Tojal
+              </h1>
+              <p className="text-xl md:text-2xl mb-8 text-primary-foreground/90" data-testid="hero-subtitle">
+                Oficina Automóvel de Confiança em Vila Real
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <div className="flex items-center" data-testid="hero-rating">
+                  <div className="flex text-yellow-400 text-2xl">
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                  </div>
+                  <span className="ml-2 text-xl font-semibold" data-testid="rating-score">4.7</span>
+                  <span className="ml-2 text-lg" data-testid="rating-count">(65 avaliações)</span>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contacto" className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-lg text-lg font-semibold transition-colors duration-200" data-testid="button-contact">
+                  <i className="fas fa-phone mr-2"></i>Contactar Agora
+                </a>
+                <a href="#servicos" className="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-primary-foreground px-8 py-3 rounded-lg text-lg font-semibold border border-white/30 transition-all duration-200" data-testid="button-services">
+                  <i className="fas fa-tools mr-2"></i>Nossos Serviços
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="sobre" className="py-20 bg-background" data-testid="about-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="about-title">Sobre Nós</h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="about-description">
+              A TOPCAR - Auto Tojal é uma oficina automóvel de referência em Vila Real, 
+              especializada em reparação e manutenção de veículos de todas as marcas.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <img 
+                src="https://pixabay.com/get/g88781ce3f60c91856072f2dce29cfa4ca8a3a3fe4df9b9537d99d0fb830ebad3dfb929b070a8757e85e822d6249060db0a7a73adec6083b73c65daac18205f6d_1280.jpg" 
+                alt="Oficina TOPCAR Auto Tojal" 
+                className="rounded-xl shadow-lg w-full h-auto"
+                data-testid="about-image"
+              />
+            </div>
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4" data-testid="feature-experience">
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                    <i className="fas fa-award text-primary-foreground text-xl"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Experiência e Qualidade</h3>
+                  <p className="text-muted-foreground">
+                    Com anos de experiência no mercado automóvel, oferecemos serviços de alta qualidade 
+                    e soluções personalizadas para cada cliente.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-4" data-testid="feature-equipment">
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                    <i className="fas fa-tools text-primary-foreground text-xl"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Equipamento Moderno</h3>
+                  <p className="text-muted-foreground">
+                    Utilizamos equipamento de diagnóstico de última geração e ferramentas especializadas 
+                    para garantir reparações precisas e eficientes.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="flex items-start space-x-4" data-testid="feature-service">
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                    <i className="fas fa-handshake text-primary-foreground text-xl"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Atendimento Personalizado</h3>
+                  <p className="text-muted-foreground">
+                    Priorizamos um atendimento próximo e transparente, explicando sempre 
+                    os serviços necessários e respetivos orçamentos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews Section */}
+      <section id="avaliacoes" className="py-20 bg-secondary/50" data-testid="reviews-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="reviews-title">Avaliações dos Clientes</h2>
+            <p className="text-lg text-muted-foreground" data-testid="reviews-description">
+              Veja o que os nossos clientes dizem sobre os nossos serviços
+            </p>
+            <div className="flex items-center justify-center mt-6 gap-4" data-testid="reviews-summary">
+              <div className="flex text-yellow-400 text-2xl">
+                <i className="fas fa-star"></i>
+                <i className="fas fa-star"></i>
+                <i className="fas fa-star"></i>
+                <i className="fas fa-star"></i>
+                <i className="fas fa-star"></i>
+              </div>
+              <span className="text-2xl font-bold" data-testid="reviews-score">4.7</span>
+              <span className="text-lg text-muted-foreground" data-testid="reviews-count">(65 avaliações no Google)</span>
+            </div>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Review 1 - Real from Google Maps */}
+            <Card className="p-6" data-testid="review-pieter">
+              <div className="flex items-center mb-4">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" 
+                  alt="Pieter Oliehoek" 
+                  className="w-10 h-10 rounded-full mr-3"
+                  data-testid="review-avatar-pieter"
+                />
+                <div>
+                  <h4 className="font-semibold" data-testid="review-name-pieter">Pieter Oliehoek</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p className="text-muted-foreground" data-testid="review-text-pieter">
+                "Needed a quick repair. Immediately they came into action. Communicated very well 
+                (also in English) and in a very friendly way. Highly recommended."
+              </p>
+              <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-pieter">Há 2 anos</span>
+            </Card>
+            
+            {/* Review 2 - Real from Google Maps */}
+            <Card className="p-6" data-testid="review-antonio">
+              <div className="flex items-center mb-4">
+                <img 
+                  src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" 
+                  alt="Antonio Teixeira" 
+                  className="w-10 h-10 rounded-full mr-3"
+                  data-testid="review-avatar-antonio"
+                />
+                <div>
+                  <h4 className="font-semibold" data-testid="review-name-antonio">Antonio Teixeira</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p className="text-muted-foreground" data-testid="review-text-antonio">
+                "Top"
+              </p>
+              <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-antonio">Há 2 anos</span>
+            </Card>
+            
+            {/* Review 3 - Real from Google Maps */}
+            <Card className="p-6" data-testid="review-admin">
+              <div className="flex items-center mb-4">
+                <img 
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&w=40&h=40&fit=crop&crop=face" 
+                  alt="Admin Local" 
+                  className="w-10 h-10 rounded-full mr-3"
+                  data-testid="review-avatar-admin"
+                />
+                <div>
+                  <h4 className="font-semibold" data-testid="review-name-admin">Admin Local</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                    <i className="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p className="text-muted-foreground" data-testid="review-text-admin">
+                "Excelente atendimento! O staff é super competente e pronto a ajudar. 
+                Um agradecimento especial ao Francisco, que foi super simpático e profissional."
+              </p>
+              <span className="text-sm text-muted-foreground mt-2 block" data-testid="review-date-admin">Há 2 semanas</span>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="servicos" className="py-20 bg-background" data-testid="services-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="services-title">Nossos Serviços</h2>
+            <p className="text-lg text-muted-foreground" data-testid="services-description">
+              Oferecemos uma gama completa de serviços automóveis para manter o seu veículo em perfeitas condições
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-repair">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-wrench text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Reparações Gerais</h3>
+              <p className="text-muted-foreground">
+                Reparação e manutenção geral de automóveis, diagnóstico de avarias e substituição de peças.
+              </p>
+            </Card>
+            
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-oil">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-oil-can text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Mudança de Óleo</h3>
+              <p className="text-muted-foreground">
+                Mudança de óleo motor e filtros, utilizando óleos de qualidade adequados ao seu veículo.
+              </p>
+            </Card>
+            
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-electrical">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-battery-half text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Sistema Elétrico</h3>
+              <p className="text-muted-foreground">
+                Diagnóstico e reparação do sistema elétrico, alternador, motor de arranque e bateria.
+              </p>
+            </Card>
+            
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-brakes">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-cog text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Sistema de Travões</h3>
+              <p className="text-muted-foreground">
+                Revisão e reparação do sistema de travagem, substituição de pastilhas e discos.
+              </p>
+            </Card>
+            
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-ac">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-thermometer-half text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Ar Condicionado</h3>
+              <p className="text-muted-foreground">
+                Manutenção e reparação de sistemas de ar condicionado e climatização.
+              </p>
+            </Card>
+            
+            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-diagnostics">
+              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                <i className="fas fa-search text-primary text-2xl"></i>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Diagnóstico Computorizado</h3>
+              <p className="text-muted-foreground">
+                Diagnóstico computorizado avançado para identificação precisa de problemas.
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contacto" className="py-20 bg-secondary/30" data-testid="contact-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="contact-title">Contacto</h2>
+            <p className="text-lg text-muted-foreground" data-testid="contact-description">
+              Entre em contacto connosco para mais informações ou para agendar uma visita
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="space-y-8">
+              <Card className="p-6" data-testid="contact-info">
+                <h3 className="text-2xl font-semibold mb-6 flex items-center">
+                  <i className="fas fa-info-circle text-primary mr-3"></i>
+                  Informações de Contacto
+                </h3>
+                
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-4" data-testid="contact-address">
+                    <i className="fas fa-map-marker-alt text-primary text-xl mt-1"></i>
+                    <div>
+                      <h4 className="font-semibold mb-1">Morada</h4>
+                      <p className="text-muted-foreground">R. dos Vales 6<br />5000-233 Vila Real, Portugal</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4" data-testid="contact-phone">
+                    <i className="fas fa-phone text-primary text-xl mt-1"></i>
+                    <div>
+                      <h4 className="font-semibold mb-1">Telefone</h4>
+                      <a href="tel:+351259341566" className="text-primary hover:text-primary/80 transition-colors duration-200">
+                        +351 259 341 566
+                      </a>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4" data-testid="contact-website">
+                    <i className="fas fa-globe text-primary text-xl mt-1"></i>
+                    <div>
+                      <h4 className="font-semibold mb-1">Website</h4>
+                      <a href="http://www.autotojal.pt" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors duration-200">
+                        www.autotojal.pt
+                      </a>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4" data-testid="contact-hours">
+                    <i className="fas fa-clock text-primary text-xl mt-1"></i>
+                    <div>
+                      <h4 className="font-semibold mb-3">Horário de Funcionamento</h4>
+                      <div className="space-y-2 text-sm text-muted-foreground">
+                        <div className="flex justify-between">
+                          <span>Segunda a Sexta:</span>
+                          <span>8:30 - 13:00, 14:30 - 18:30</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Sábado e Domingo:</span>
+                          <span className="text-accent">Fechado</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+              
+              <Card className="p-6" data-testid="contact-features">
+                <h3 className="text-xl font-semibold mb-4">Características</h3>
+                <div className="flex items-center space-x-2 text-muted-foreground">
+                  <i className="fas fa-heart text-primary"></i>
+                  <span>LGBTQ+ friendly</span>
+                </div>
+              </Card>
+            </div>
+            
+            <Card className="overflow-hidden" data-testid="contact-map">
+              <div className="p-4 bg-muted">
+                <h3 className="text-lg font-semibold">Localização no Mapa</h3>
+              </div>
+              <div className="h-96">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.9747779157087!2d-7.764580523502641!3d41.30587329726187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3b4bff483e5365%3A0x50965b9c801ac852!2sTOPCAR%20-%20Auto%20Tojal!5e0!3m2!1sen!2spt!4v1703875920000!5m2!1sen!2spt" 
+                  width="100%" 
+                  height="100%" 
+                  style={{ border: 0 }}
+                  allowFullScreen={true}
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full"
+                  title="TOPCAR - Auto Tojal Location"
+                  data-testid="google-maps-embed"
+                />
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-foreground text-background py-12" data-testid="footer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="text-2xl font-bold mb-4" data-testid="footer-logo">
+              <i className="fas fa-car mr-2"></i>TOPCAR - Auto Tojal
+            </div>
+            <p className="text-background/80 mb-6" data-testid="footer-description">
+              Oficina Automóvel de Confiança em Vila Real
+            </p>
+            <div className="flex justify-center space-x-6 mb-8" data-testid="footer-links">
+              <a href="tel:+351259341566" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-phone">
+                <i className="fas fa-phone text-xl"></i>
+              </a>
+              <a href="http://www.autotojal.pt" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-website">
+                <i className="fas fa-globe text-xl"></i>
+              </a>
+              <a href="https://maps.app.goo.gl/2R3TA2BYJh1ms3NK6" target="_blank" rel="noopener noreferrer" className="text-background/80 hover:text-background transition-colors duration-200" data-testid="footer-maps">
+                <i className="fas fa-map-marker-alt text-xl"></i>
+              </a>
+            </div>
+            <div className="border-t border-background/20 pt-8">
+              <p className="text-background/60 text-sm" data-testid="footer-copyright">
+                © 2024 TOPCAR - Auto Tojal. Todos os direitos reservados.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
