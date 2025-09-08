@@ -171,45 +171,36 @@ export default function Home() {
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <Carousel className="w-full max-w-2xl mx-auto">
-                <CarouselContent>
-                  <CarouselItem>
-                    <div className="w-full h-80 md:h-96">
-                      <img 
-                        src="/attached_assets/2023-12-21_1757353084891.jpg" 
-                        alt="Cabine de pintura - TOPCAR Auto Tojal" 
-                        className="rounded-xl shadow-lg w-full h-full object-cover"
-                        data-testid="gallery-image-1"
-                      />
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem>
-                    <div className="w-full h-80 md:h-96">
-                      <img 
-                        src="/attached_assets/IMG_7369_1757353084890.jpg" 
-                        alt="Polimento profissional - TOPCAR Auto Tojal" 
-                        className="rounded-xl shadow-lg w-full h-full object-cover"
-                        data-testid="gallery-image-2"
-                      />
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem>
-                    <div className="w-full h-80 md:h-96">
-                      <img 
-                        src="/attached_assets/IMG_7389_1757353084890.jpg" 
-                        alt="Instalações Auto Tojal - Vila Real" 
-                        className="rounded-xl shadow-lg w-full h-full object-cover"
-                        data-testid="gallery-image-3"
-                      />
-                    </div>
-                  </CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious className="left-2" />
-                <CarouselNext className="right-2" />
-              </Carousel>
-              <p className="text-center text-sm text-muted-foreground mt-2">
-                As nossas instalações e serviços especializados
-              </p>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-6">
+                  <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+                    <img 
+                      src="@assets/IMG_7369_1757353567001.jpg" 
+                      alt="Serviços especializados TOPCAR" 
+                      className="w-full h-full object-cover"
+                      data-testid="about-image-1"
+                    />
+                  </div>
+                  <div className="bg-primary rounded-2xl p-8 text-primary-foreground">
+                    <div className="text-3xl font-bold mb-2">1000+</div>
+                    <div className="text-sm opacity-90">Veículos reparados</div>
+                  </div>
+                </div>
+                <div className="space-y-6 pt-12">
+                  <div className="bg-card rounded-2xl p-8 border border-border shadow-lg">
+                    <div className="text-3xl font-bold text-primary mb-2">98%</div>
+                    <div className="text-sm text-muted-foreground">Taxa de satisfação</div>
+                  </div>
+                  <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+                    <img 
+                      src="@assets/IMG_7389_1757353567000.jpg" 
+                      alt="Cabine de pintura profissional" 
+                      className="w-full h-full object-cover"
+                      data-testid="about-image-2"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="space-y-6">
               <div className="flex items-start space-x-4" data-testid="feature-experience">
@@ -367,73 +358,74 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section id="servicos" className="py-20 bg-background" data-testid="services-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground" data-testid="services-title">Nossos Serviços</h2>
-            <p className="text-lg text-muted-foreground" data-testid="services-description">
-              Oferecemos uma gama completa de serviços automóveis para manter o seu veículo em perfeitas condições
+      <section id="servicos" className="py-24 bg-background" data-testid="services-section">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-foreground" data-testid="services-title">Serviços Premium</h2>
+            <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed" data-testid="services-description">
+              Oferecemos uma gama completa de serviços automóveis com tecnologia de ponta 
+              para manter o seu veículo em condições excecionais
             </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-repair">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-wrench text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-repair">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-wrench text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Reparações Gerais</h3>
-              <p className="text-muted-foreground">
-                Reparação e manutenção geral de automóveis, diagnóstico de avarias e substituição de peças.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Reparações Gerais</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Reparação e manutenção completa de automóveis com diagnóstico preciso e substituição de peças originais.
               </p>
             </Card>
             
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-oil">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-oil-can text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-oil">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-oil-can text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Mudança de Óleo</h3>
-              <p className="text-muted-foreground">
-                Mudança de óleo motor e filtros, utilizando óleos de qualidade adequados ao seu veículo.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Mudança de Óleo</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Serviço completo de mudança de óleo motor e filtros, utilizando produtos premium adequados ao seu veículo.
               </p>
             </Card>
             
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-electrical">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-battery-half text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-electrical">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-battery-half text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Sistema Elétrico</h3>
-              <p className="text-muted-foreground">
-                Diagnóstico e reparação do sistema elétrico, alternador, motor de arranque e bateria.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Sistema Elétrico</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Diagnóstico avançado e reparação completa do sistema elétrico, alternador, motor de arranque e bateria.
               </p>
             </Card>
             
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-brakes">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-cog text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-brakes">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-cog text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Sistema de Travões</h3>
-              <p className="text-muted-foreground">
-                Revisão e reparação do sistema de travagem, substituição de pastilhas e discos.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Sistema de Travões</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Revisão completa e reparação do sistema de travagem com substituição profissional de pastilhas e discos.
               </p>
             </Card>
             
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-ac">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-thermometer-half text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-ac">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-thermometer-half text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Ar Condicionado</h3>
-              <p className="text-muted-foreground">
-                Manutenção e reparação de sistemas de ar condicionado e climatização.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Ar Condicionado</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Manutenção especializada e reparação de sistemas de ar condicionado e climatização automotiva.
               </p>
             </Card>
             
-            <Card className="p-8 hover:shadow-md transition-shadow duration-300" data-testid="service-diagnostics">
-              <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                <i className="fas fa-search text-primary text-2xl"></i>
+            <Card className="group p-10 border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2" data-testid="service-diagnostics">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-search text-primary-foreground text-2xl"></i>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Diagnóstico Computorizado</h3>
-              <p className="text-muted-foreground">
-                Diagnóstico computorizado avançado para identificação precisa de problemas.
+              <h3 className="text-2xl font-bold mb-6 text-foreground">Diagnóstico Avançado</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Diagnóstico computorizado de última geração para identificação precisa e rápida de qualquer problema.
               </p>
             </Card>
           </div>
